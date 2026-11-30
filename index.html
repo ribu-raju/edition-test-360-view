@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rabdan Edition — Choose your residence</title>
+<meta name="theme-color" content="#1A0F0A">
+<meta name="description" content="Rabdan Edition, Arjan, Dubai. Choose your residence on the tower, floor by floor, then step inside and walk through every room in 360°.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231A0F0A'/%3E%3Ctext x='16' y='23' font-family='Optima,Georgia' font-size='20' text-anchor='middle' fill='%23EFE1D5'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/tour.css?v=1201hd2">
+<link rel="stylesheet" href="css/fx.css?v=1128x103737">
+<link rel="stylesheet" href="css/plus.css?v=1130g1">
+</head>
+<body>
+<div id="tour" class="tour is-loading" data-view="tower">
+
+  <!-- ───────── Tower ───────── -->
+  <section class="tower" aria-label="Choose your residence">
+    <div class="views" id="views"></div>
+    <button class="pic-back" id="picBack" hidden aria-label="Back to all residences"><span aria-hidden="true">←</span> All residences</button>
+    <div class="floorstage" id="floorStage" aria-hidden="true">
+      <div class="floorpic" id="floorPic"><img id="floorImg" alt=""><canvas id="floorTint"></canvas><canvas id="floorDim"></canvas><canvas id="floorLines"></canvas><canvas id="floorHl"></canvas><canvas id="floorNums"></canvas></div>
+      <p class="floor-note" id="floorNote" hidden>The plan of this level follows shortly</p>
+    </div>
+    <div class="unitstage" id="unitStage" aria-hidden="true">
+      <div class="unitpic" id="unitPic"><img id="unitImgA" alt=""><img id="unitImgB" alt=""><div class="cp-spots" id="cpSpots"></div><svg class="cp-north" id="cpNorth" viewBox="-24 -24 48 48" aria-hidden="true"><circle r="15"/><path class="cp-x" d="M-10.6 -10.6L10.6 10.6M10.6 -10.6L-10.6 10.6"/><path class="cp-needle" d="M0 0V-15"/><text y="-18.5" text-anchor="middle">N</text></svg></div>
+    </div>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="tip" id="tip" hidden></div>
+
+    <div class="rotor" aria-label="Turn the tower">
+      <button class="round" id="rotPrev" aria-label="Turn left">‹</button>
+      <div class="rotor-mid"><span class="rotor-label" id="rotLabel"></span><span class="dots" id="rotDots"></span></div>
+      <button class="round" id="rotNext" aria-label="Turn right">›</button>
+    </div>
+
+    <aside class="panel" id="panel">
+      <button class="grab" id="grab" type="button" aria-label="Show more" aria-expanded="false"><i aria-hidden="true"></i></button>
+      <div class="browse" id="browse">
+        <button class="card-close" id="planBack" hidden>←&nbsp; Back to the tower</button>
+        <div class="parts" id="parts" role="tablist" aria-label="Residences or offices">
+          <button class="part is-on" data-p="res" role="tab" aria-selected="true">Residences</button><button class="part" data-p="off" role="tab" aria-selected="false">Offices</button>
+        </div>
+        <div class="off-only" id="offPanel">
+          <p class="eyebrow">Offices · Levels 1 to 11</p>
+          <h1 class="title">Workspaces in the glass tower</h1>
+          <p class="intro" id="offIntro"></p>
+          <div class="off-zones" id="offZones" hidden></div>
+          <div class="off-card" id="offCard" hidden><img class="oc-pic" id="ocPic" alt=""><p class="eyebrow" id="ocEye"></p><h2 class="oc-name" id="ocName"></h2><p class="oc-use" id="ocUse"></p><p class="oc-facts" id="ocFacts"></p><button class="btn solid" id="ocEnter"><span>Step inside</span><i aria-hidden="true">→</i></button><button class="card-close" id="ocAll">←&nbsp; All six offices</button></div>
+          <p class="off-note" id="offNote" hidden></p>
+          <div class="level">
+            <span class="level-label">Level</span>
+            <span class="level-num" id="offLevelNum">–</span>
+            <span class="level-steps"><button class="round small" id="offDown" aria-label="Lower level">−</button><button class="round small" id="offUp" aria-label="Higher level">+</button></span>
+          </div>
+          <div class="unit-chips off-chips" id="offChips"></div>
+          <button class="btn solid" id="offPlanBtn"><span>Open the floor plan</span><i aria-hidden="true">→</i></button>
+          <button class="btn line" id="offTourBtn"><span>See the offices</span><i aria-hidden="true">→</i></button>
+          <button class="btn line" id="offRegister"><span>Register interest</span></button>
+        </div>
+        <div class="res-only">
+        <div class="find" id="find" role="search">
+          <svg class="find-ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.6"/><path d="M12.8 12.8l4.2 4.2"/></svg>
+          <input id="findIn" type="search" autocomplete="off" spellcheck="false" placeholder="Search: 905, 2 bedroom, level 9, pool…" aria-label="Search residences" aria-controls="findList">
+          <button class="find-x" id="findX" type="button" aria-label="Clear search" hidden>×</button>
+          <div class="find-list" id="findList" role="listbox" hidden></div>
+        </div>
+        <div class="modes" id="modes" role="tablist" aria-label="Choose by">
+          <button class="mode" data-m="floor" role="tab"><span class="m-by">By </span>floor</button><button class="mode is-on" data-m="apartment" role="tab"><span class="m-by">By </span>apartment</button>
+        </div>
+        <p class="eyebrow">Residences</p>
+        <h1 class="title">Choose your residence</h1>
+        <p class="intro">Choose a home on the building and it lights up. Turn the tower to see every side.</p>
+
+        <div class="chips" id="typeChips" role="radiogroup" aria-label="Residence type"></div>
+        <label class="check"><input type="checkbox" id="availOnly"><span></span>Available only</label>
+        <p class="match" id="matchLine"></p>
+
+        <div class="level">
+          <span class="level-label">Level</span>
+          <span class="level-num" id="levelNum">–</span>
+          <span class="level-steps"><button class="round small" id="levelDown" aria-label="Lower level">−</button><button class="round small" id="levelUp" aria-label="Higher level">+</button></span>
+        </div>
+        <div class="unit-chips" id="unitChips"></div>
+        <p class="legend"><i class="k"></i>Available <i class="k is-reserved"></i>Reserved <i class="k is-sold"></i>Sold</p>
+        </div>
+      </div>
+
+      <div class="card" id="card" hidden>
+        <button class="card-close" id="cardClose" aria-label="Back to all residences">←&nbsp; All residences</button>
+        <p class="eyebrow" id="cardEyebrow"></p>
+        <h2 class="card-no" id="cardNo"></h2>
+        <p class="card-line" id="cardLine"></p>
+        <dl class="facts" id="cardFacts"></dl>
+        <button class="btn solid" id="enterBtn"><span>Enter the residence</span><i aria-hidden="true">→</i></button>
+        <button class="btn line" id="cardRegister"><span>Register interest</span></button>
+        <figure class="cp-key" id="cpKey" hidden><img id="cpKeyImg" alt=""><figcaption id="cpKeyCap"></figcaption></figure>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ───────── Interior ───────── -->
+  <section class="interior" aria-label="Inside the residence" aria-hidden="true">
+    <canvas id="pano"></canvas>
+    <div class="photo" id="photo" hidden><div class="ph-stage"></div><div class="ph-nav" role="tablist"></div><button class="ph-close" id="phClose" type="button" aria-label="Back to the 360 view" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg><span>360 view</span></button></div>
+    <button class="shots-btn" id="shotsBtn" type="button" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1"/><circle cx="10" cy="10" r="2.6"/></svg><span>Designer's views</span></button>
+    <div class="dip" id="dip" aria-hidden="true"></div>
+    <div class="spots" id="spots"></div>
+    <div class="interior-shade" aria-hidden="true"></div>
+    <div class="caption">
+      <p class="eyebrow" id="capEyebrow"></p>
+      <h2 class="caption-title" id="capTitle"></h2>
+      <p class="caption-line" id="capLine"></p>
+    </div>
+    <nav class="rooms" id="rooms" aria-label="Rooms"></nav>
+    <figure class="mini" id="mini" hidden><div class="mini-pic"><img id="miniImg" alt=""><i class="mini-dot" id="miniDot"><b class="mini-cone" id="miniCone" hidden></b></i></div><figcaption id="miniCap">You are here</figcaption></figure>
+    <p class="look-hint" id="lookHint">Drag to look around</p>
+  </section>
+
+  <!-- chapter titles cross the frame during the dives ("Level 07", "Residence 703") -->
+  <div class="chapter-fog" id="chapterFog" aria-hidden="true"></div>
+  <div class="chapter" id="chapter" aria-hidden="true"><p class="chapter-eyebrow"></p><h2 class="chapter-title"><span></span></h2><i class="chapter-rule"></i></div>
+
+  <!-- ───────── Chrome ───────── -->
+  <header class="bar">
+    <div class="bar-left">
+      <button class="link back" id="backBtn"><i aria-hidden="true">←</i> Back<span class="long"> to the tower</span></button>
+      <div class="brand"><strong>Rabdan Edition</strong><span>Arjan, Dubai</span></div>
+    </div>
+    <div class="looks" id="looks" role="radiogroup" aria-label="Time of day" hidden></div>
+    <button class="link" id="registerBtn">Register interest</button>
+  </header>
+
+  <!-- ───────── Register ───────── -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <form class="modal-card" id="registerForm" novalidate>
+      <button type="button" class="x" id="modalClose" aria-label="Close">×</button>
+      <p class="eyebrow">Register interest</p>
+      <h3 class="modal-title">Rabdan Edition</h3>
+      <p class="modal-sub" id="modalSub"></p>
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+      <button class="btn solid" type="submit"><span>Send enquiry</span><i aria-hidden="true">→</i></button>
+      <p class="modal-note" id="modalNote" hidden></p>
+    </form>
+  </div>
+
+  <div class="loader" aria-hidden="true"><span class="ld-word">Rabdan Edition</span><span class="ld-sub">Arjan · Dubai</span><i class="ld-bar"><b></b></i><em class="ld-pct">0%</em></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><svg class="cur-a" viewBox="-10 -10 40 40" width="40" height="40" aria-hidden="true"><g transform="rotate(-32) scale(.052) translate(-40 0)"><path d="M0 0H80L284 387H202Z"/><path d="M-178 387C-128 302-78 192 4 181L104 175C50 190 4 242-102 387Z"/></g></svg><span></span></div>
+</div>
+<script src="js/pano.js?v=1130tr1" defer></script>
+<script src="js/tour.js?v=1201hd2" defer></script>
+<script src="js/plus.js?v=1130fav1" defer></script>
+<script src="js/fx.js?v=1128x103737" defer></script>
+</body>
+</html>
